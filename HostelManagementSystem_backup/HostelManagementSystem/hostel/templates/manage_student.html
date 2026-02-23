@@ -1,0 +1,45 @@
+{% extends 'admin_base.html' %}
+{% block main  %}
+
+<div class="card shadow mt-5">
+    <div class="card-body">
+        <h5 class="p-2" style="border-bottom: 2px solid orange;">Manage Register Student</h5>
+        <div class="container-fluid mt-5">
+            <table class="table table-bordered table-sm" id="example">
+                <thead>
+                <tr>
+                    <th>S No.</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Time</th>
+                    <th>Cabinet Number</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+             {% for i in stdata %}
+             <tr>
+                 <td>{{forloop.counter}}</td>
+                 <td>{{i.userreg.users.first_name}}</td>
+                 <td>{{i.userreg.users.last_name}}</td>
+                 <td>
+                   {% if i.start_time and i.end_time %}
+                     {{ i.start_time }} - {{ i.end_time }}
+                   {% elif i.start_time %}
+                     {{ i.start_time }}
+                   {% else %}
+                     <span class="text-muted">N/A</span>
+                   {% endif %}
+                 </td>
+                 <td>{{i.rooms.room_no}}</td>
+                 <td><a href="{% url 'view_RegistrationDtls' i.id %}" class="text-primary">View</a> |
+                 <a href="{% url 'delete_StudentReg' i.id %}" class="text-danger" onclick="return confirm('Are You Sure?')">Delete</a></td>
+             </tr>
+             {% endfor %}
+             </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
