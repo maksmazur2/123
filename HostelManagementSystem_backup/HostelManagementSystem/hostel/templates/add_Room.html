@@ -15,7 +15,7 @@
 <div class="card shadow mt-5">
     <div class="card-body">
         <h5 class="form-section text-dark mb-4">
-            <i class="fas fa-door-open text-primary mr-2"></i> Add New Room
+            <i class="fas fa-door-open text-primary mr-2"></i> Add New Cabinet
         </h5>
 
         <div class="container-fluid">
@@ -35,9 +35,9 @@
                     </select>
                 </div>
 
-                <!-- Room Number -->
+                <!-- Cabinet Number -->
                 <div class="form-group mb-3">
-                    <label><i class="fas fa-hashtag text-secondary"></i> Room Number</label>
+                    <label><i class="fas fa-hashtag text-secondary"></i> Cabinet Number</label>
                     <input type="text" name="room_no" class="form-control" placeholder="e.g. A101" required>
                 </div>
 
@@ -100,7 +100,7 @@
 <!-- Feedback -->
 {% if error == "no" %}
 <script>
-    alert('New Room has been Added');
+    alert('New Cabinet has been Added');
     window.location = '{% url "manage_Room" %}';
 </script>
 {% elif error == "yes" %}

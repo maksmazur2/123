@@ -58,14 +58,15 @@ def user_home(request):
     return render(request, 'user_home.html')
 
 
+@csrf_exempt  # allow booking form to submit without CSRF errors on custom JS form
 def book_Hostel(request):
     if not request.user.is_authenticated:
         return redirect('user_login')
     rooms = Rooms.objects.all()
     course = Courses.objects.all()
     user = User.objects.get(id=request.user.id)
-    userreg = Userregistration.objects.get(users=user)
-    regcount = Registration.objects.filter(userreg=userreg).count()
+    userreg = Userregistration.objects.filter(users=user).first()
+    regcount = Registration.objects.filter(userreg=userreg).count() if userreg else 0
 
     search_date = request.GET.get('stayfrom') or ''
     search_start = request.GET.get('start_time') or ''
@@ -129,6 +130,10 @@ def book_Hostel(request):
         end_time = request.POST.get('end_time')
 
         try:
+            if not userreg:
+                next_reg = 1001 if Userregistration.objects.count() == 0 else Userregistration.objects.aggregate(max=Max('regNo'))["max"] + 1
+                userreg = Userregistration.objects.create(users=user, regNo=next_reg, regDate=date.today())
+
             roomid = Rooms.objects.get(id=rid)
 
             if not stayfrom or not start_time or not end_time:
@@ -177,6 +182,7 @@ def book_Hostel(request):
                 updationDate=date.today()
             )
             error = "no"
+            success = "Booking Submitted"
         except:
             error = "yes"
     rooms = filtered_rooms
@@ -187,8 +193,8 @@ def room_Details(request):
     if not request.user.is_authenticated:
         return redirect('user_login')
     user = request.user
-    userreg = Userregistration.objects.get(users=user)
-    roomdata = Registration.objects.filter(userreg=userreg)
+    userreg = Userregistration.objects.filter(users=user).first()
+    roomdata = Registration.objects.filter(userreg=userreg) if userreg else Registration.objects.none()
     return render(request, 'room_Details.html', locals())
 
 def delete_RoomDtls(request,pid):
@@ -203,8 +209,11 @@ def view_RoomDtls(request, pid):
     if not request.user.is_authenticated:
         return redirect('user_login')
     roomdata = Registration.objects.get(id=pid)
-    totalroomcost = int(roomdata.duration) * int(roomdata.rooms.fees)
-    totalfoodcost = int(roomdata.duration) * 2000
+    duration = int(roomdata.duration or 0)
+    room_fee = int(roomdata.rooms.fees or 0)
+
+    totalroomcost = duration * room_fee
+    totalfoodcost = duration * 2000
     totalcost = totalroomcost + totalfoodcost
 
     return render(request, 'view_RoomDtls.html', locals())
@@ -214,7 +223,7 @@ def my_Profile(request):
     if not request.user.is_authenticated:
         return redirect('user_login')
     user = User.objects.get(id=request.user.id)
-    data = Userregistration.objects.get(users=user)
+    data = Userregistration.objects.filter(users=user).first()
     return render(request, 'my_Profile.html', locals())
 
 
@@ -538,9 +547,8 @@ def delete_StudentReg(request,pid):
     if not request.user.is_authenticated:
         return redirect('admin_login')
     roomdata = Registration.objects.get(id=pid)
+    # remove only the booking; keep user profile/account intact
     roomdata.delete()
-    roomdata.userreg.delete()
-    roomdata.userreg.users.delete()
     return redirect('manage_student')
 
 

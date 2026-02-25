@@ -3,7 +3,7 @@
 
 <div class="card shadow mt-5">
     <div class="card-body">
-        <h5 class="p-2" style="border-bottom: 2px solid orange;">Manage Register Student</h5>
+        <h5 class="p-2" style="border-bottom: 2px solid orange;">Cabinet Bookings</h5>
         <div class="container-fluid mt-5">
             <table class="table table-bordered table-sm" id="example">
                 <thead>
@@ -24,9 +24,9 @@
                  <td>{{i.userreg.users.last_name}}</td>
                  <td>
                    {% if i.start_time and i.end_time %}
-                     {{ i.start_time }} - {{ i.end_time }}
+                     {{ i.start_time|time:"H:i" }} - {{ i.end_time|time:"H:i" }}
                    {% elif i.start_time %}
-                     {{ i.start_time }}
+                     {{ i.start_time|time:"H:i" }}
                    {% else %}
                      <span class="text-muted">N/A</span>
                    {% endif %}

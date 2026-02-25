@@ -42,7 +42,7 @@
             <!-- Profile Image -->
             <div class="row profile-section text-center">
                 <div class="col-md-12">
-                    {% if data.image %}
+                    {% if data and data.image %}
                         <img src="{{ data.image.url }}" width="120" height="120" class="profile-img" alt="Profile Image">
                     {% else %}
                         <div class="profile-img d-inline-flex align-items-center justify-content-center"
@@ -56,27 +56,32 @@
             <!-- Profile Details -->
             <div class="row profile-section">
                 <div class="col-md-6 profile-label">Registration No.</div>
-                <div class="col-md-6 profile-value">{{ data.regNo }}</div>
+                <div class="col-md-6 profile-value">{% if data %}{{ data.regNo }}{% else %}Not set{% endif %}</div>
             </div>
 
             <div class="row profile-section">
                 <div class="col-md-6 profile-label">Full Name</div>
-                <div class="col-md-6 profile-value">{{ data.users.first_name }} {{ data.users.last_name }}</div>
+                <div class="col-md-6 profile-value">
+                    {% if data %}{{ data.users.first_name }} {{ data.users.last_name }}
+                    {% else %}{{ user.first_name }} {{ user.last_name }}{% endif %}
+                </div>
             </div>
 
             <div class="row profile-section">
                 <div class="col-md-6 profile-label">Gender</div>
-                <div class="col-md-6 profile-value">{{ data.gender }}</div>
+                <div class="col-md-6 profile-value">{% if data %}{{ data.gender }}{% else %}Not set{% endif %}</div>
             </div>
 
             <div class="row profile-section">
                 <div class="col-md-6 profile-label">Contact Number</div>
-                <div class="col-md-6 profile-value">{{ data.contactNo }}</div>
+                <div class="col-md-6 profile-value">{% if data %}{{ data.contactNo }}{% else %}Not set{% endif %}</div>
             </div>
 
             <div class="row profile-section">
                 <div class="col-md-6 profile-label">Email ID</div>
-                <div class="col-md-6 profile-value">{{ data.users.username }}</div>
+                <div class="col-md-6 profile-value">
+                    {% if data %}{{ data.users.username }}{% else %}{{ user.username }}{% endif %}
+                </div>
             </div>
 
             <!-- Edit Button -->

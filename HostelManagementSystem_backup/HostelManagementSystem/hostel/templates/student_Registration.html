@@ -22,17 +22,17 @@
 
                 <div class="form-row">
                     <div class="col-sm-12">
-                        <label class="col-sm-4 mt-2"><p style="color: blue" align="left">Room Related information :</p>
+                        <label class="col-sm-4 mt-2"><p style="color: blue" align="left">Cabinet Related information :</p>
                         </label>
                     </div>
 
                     <div class="col-sm-12">
                         <div class="form-group">
-                            <label>Room No.</label>
+                            <label>Cabinet No.</label>
                             <select class="form-control" name="rooms" required>
-                                <option value="">Select Room</option>
+                                <option value="">Select Cabinet</option>
                                 {% for i in rooms %}
-                                <option value="{{i.id}}">Room No. {{i.room_no}} [{{i.seater}} Seater] [Fee : {{i.fees}} Rs.]</option>
+                                <option value="{{i.id}}">Cabinet No. {{i.room_no}} [{{i.seater}} Seater] [Fee : {{i.fees}} Rs.]</option>
                                 {% endfor %}
                             </select>
                         </div>
