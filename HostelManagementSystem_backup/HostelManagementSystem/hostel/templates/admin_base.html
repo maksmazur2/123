@@ -72,7 +72,6 @@
             </a>
             <div class="dropdown-menu">
                 <a class="dropdown-item" href="{% url 'add_Course' %}"> Add Course</a>
-                <a class="dropdown-item" href="{% url 'manage_Course' %}"> Manage Course</a>
             </div>
         </li>
 
@@ -81,20 +80,14 @@
                 <i class="fas fa-person-booth mr-3 text-primary fa-fw"></i> Rooms
             </a>
             <div class="dropdown-menu">
-                <a class="dropdown-item" href="{% url 'add_Room' %}">Add Class</a>
-                <a class="dropdown-item" href="{% url 'manage_Room' %}">Manage Class</a>
+                <a class="dropdown-item" href="{% url 'add_Room' %}">Add Cabinet</a>
+                <a class="dropdown-item" href="{% url 'manage_student' %}">Manage Bookings</a>
             </div>
         </li>
 
         <li class="nav-item">
             <a href="{% url 'student_Registration' %}" class="nav-link text-dark bg-light">
                 <i class="fas fa-atlas mr-3 text-primary fa-fw"></i>Student Registration
-            </a>
-        </li>
-
-        <li class="nav-item">
-            <a href="{% url 'manage_student' %}" class="nav-link text-dark bg-light">
-                <i class="fas fa-layer-group mr-3 text-primary fa-fw"></i>Manage Students
             </a>
         </li>
 
@@ -124,25 +117,30 @@
 
     <div class="container">
         <div class="dropdown">
-            <a href="" class="float-right text-white pr-3 dropdown-toggle" id="menu1" data-toggle="dropdown"><span
-                    class="badge badge-danger"></span><i class="fas fa-bell fa-2x"> </i>
-
+            <a href="#" class="float-right text-white pr-3 dropdown-toggle" id="menu1" data-toggle="dropdown">
+                <span class="badge badge-danger">
+                    {% if admin_new_count %}{{ admin_new_count }}{% else %}0{% endif %}
+                </span>
+                <i class="fas fa-bell fa-2x"></i>
             </a>
             <span class="caret"></span>
             <ul class="dropdown-menu bg-light text-danger">
-                <li class="text-secondary" style="text-align : center">New Bookings</li>
-
-                <a href="#">
-                    <li style="padding:10px"> <span class="text-muted">
-                                        <em></em>
-                                    </span></li>
-                </a>
-
-                <li style="text-align : center">No Records Found</li>
-
-
-                <li style="padding:10px"><a href="#" class="btn btn-primary" style="width:100%">View
-                    All</a></li>
+                <li class="text-secondary text-center font-weight-bold py-2">New Bookings</li>
+                {% if admin_new_bookings %}
+                    {% for b in admin_new_bookings %}
+                    <li style="padding:10px">
+                        <div class="text-dark">
+                            <strong>{{ b.rooms.room_no|default:"Room" }}</strong>
+                            <div class="text-muted small">
+                                {{ b.stayfrom|date:"M d, Y" }} | {{ b.start_time|time:"g:ia" }} - {{ b.end_time|time:"g:ia" }}
+                            </div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                {% else %}
+                    <li class="text-center text-muted py-2">No Records Found</li>
+                {% endif %}
+                <li style="padding:10px"><a href="{% url 'manage_student' %}" class="btn btn-primary" style="width:100%">View All</a></li>
             </ul>
         </div>
     </div>

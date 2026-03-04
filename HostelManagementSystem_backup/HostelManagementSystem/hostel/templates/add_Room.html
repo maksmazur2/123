@@ -1,4 +1,4 @@
-{% extends 'admin_base.html' %}
+﻿{% extends 'admin_base.html' %}
 {% block main %}
 
 <style>
@@ -41,15 +41,9 @@
                     <input type="text" name="room_no" class="form-control" placeholder="e.g. A101" required>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group col-md-6">
-                        <label><i class="fas fa-users text-secondary"></i> Max Capacity</label>
-                        <input type="number" name="max_capacity" class="form-control" placeholder="e.g. 4">
-                    </div>
-                    <div class="form-group col-md-6">
-                        <label><i class="fas fa-coins text-secondary"></i> Fee (per period)</label>
-                        <input type="text" name="fees" class="form-control" placeholder="e.g. 200" required>
-                    </div>
+                <div class="form-group">
+                    <label><i class="fas fa-users text-secondary"></i> Max Capacity</label>
+                    <input type="number" name="max_capacity" class="form-control" placeholder="e.g. 4">
                 </div>
 
                 <div class="form-row">
@@ -64,7 +58,12 @@
                     </div>
                     <div class="form-group col-md-6">
                         <label><i class="fas fa-street-view text-secondary"></i> Zone</label>
-                        <input type="text" name="zone" class="form-control" placeholder="e.g. Quiet Floor">
+                        <select name="zone" class="form-control">
+                            <option value="">Select Zone</option>
+                            <option value="Silent Study">Silent Study</option>
+                            <option value="Quiet Study">Quiet Study</option>
+                            <option value="Collaborative">Collaborative</option>
+                        </select>
                     </div>
                 </div>
 

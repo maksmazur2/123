@@ -4,7 +4,25 @@
 <div class="card shadow mt-5">
     <div class="card-body">
         <h5 class="p-2" style="border-bottom: 2px solid orange;">Cabinet Bookings</h5>
-        <div class="container-fluid mt-5">
+        <div class="container-fluid mt-3">
+            <div class="row mb-3">
+                <div class="col-md-4 mb-2">
+                    <select id="filterTime" class="form-control">
+                        <option value="">All times</option>
+                        {% for h in hour_list %}
+                        <option value="{{ h }}:">{{ h }}:00</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <select id="filterCabinet" class="form-control">
+                        <option value="">All cabinets</option>
+                        {% for cab in cabinet_list %}
+                            <option value="{{ cab }}">{{ cab }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
             <table class="table table-bordered table-sm" id="example">
                 <thead>
                 <tr>
@@ -41,5 +59,17 @@
         </div>
     </div>
 </div>
+
+<script>
+  $(document).ready(function () {
+      var table = $('#example').DataTable();
+      $('#filterTime').on('change', function () {
+          table.column(3).search(this.value).draw();
+      });
+      $('#filterCabinet').on('change', function () {
+          table.column(4).search(this.value).draw();
+      });
+  });
+</script>
 
 {% endblock %}

@@ -14,6 +14,8 @@
                     <th>Full Name</th>
                     <th>Email ID</th>
                     <th>Cabinet No.</th>
+                    <th>Booking Date</th>
+                    <th>Time Slot</th>
                     <th>Action</th>
                 </tr>
                 </thead>
@@ -25,8 +27,14 @@
                     <td>{{i.userreg.users.first_name}} {{i.userreg.users.last_name}}</td>
                     <td>{{i.userreg.users.username}}</td>
                     <td>{{i.rooms.room_no}}</td>
-                    <td><a href="{% url 'view_RoomDtls' i.id %}" class="text-primary">View</a>
-                        <!-- <a href="{% url 'delete_RoomDtls' i.id %}" class="text-danger" onclick="return confirm('Are You Sure?')">Delete</a> -->
+                    <td>{{i.stayfrom|date:"Y-m-d"}}</td>
+                    <td>{% if i.start_time and i.end_time %}{{i.start_time|time:"H:i"}} - {{i.end_time|time:"H:i"}}{% else %}Not specified{% endif %}</td>
+                    <td class="d-flex align-items-center">
+                        <a href="{% url 'view_RoomDtls' i.id %}" class="text-primary mr-2">View</a>
+                        <form action="{% url 'delete_RoomDtls' i.id %}" method="post" class="m-0 p-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-link text-danger p-0" onclick="return confirm('Delete this booking?');">Delete</button>
+                        </form>
                     </td>
                 </tr>
                 {% endfor %}

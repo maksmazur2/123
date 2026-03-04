@@ -18,14 +18,14 @@
 
     header {
       position: fixed;
-      background: #311f76;
+      background: linear-gradient(120deg, #0a7f73, #0e9c84);
       padding: 20px;
       width: 100%;
       z-index: 1;
     }
 
     .left_area h5 {
-      color: #fff;
+      color: #eafff7;
       margin: 0px;
       text-transform: uppercase;
       font-size: 20px;
@@ -189,7 +189,7 @@ $(document).ready(function() {
 
   <input type="checkbox" id="check">
   <!--header area start-->
-  <header style="padding-top: 0px;">
+  <header style="padding-top: 0px; background: linear-gradient(to right, #3a5676, #456e97) !important;">
     <label for="check">
       <i style=""class="fas fa-bars" id="sidebar_btn"></i>
     </label>
@@ -215,7 +215,7 @@ $(document).ready(function() {
     </div>
     <a href="{% url 'user_home' %}"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
     <a href="{% url 'book_Hostel' %}"><i class="fas fa-hotel"></i><span>Book Studying Room</span></a>
-    <a href="{% url 'room_Details' %}"><i class="fas fa-hospital-alt"></i><span>Room Details</span></a>
+    <a href="{% url 'room_Details' %}"><i class="fas fa-hospital-alt"></i><span>My Bookings</span></a>
     <a href="{% url 'my_Profile' %}"><i class="fas fa-user-circle"></i><span>Profile</span></a>
     <a href="{% url 'change_UserPassword' %}"><i class="fas fa-cogs"></i><span>Change Password</span></a>
     <a href="/logout"><i class="fas fa-power-off text-danger"></i><span>Logout</span></a>

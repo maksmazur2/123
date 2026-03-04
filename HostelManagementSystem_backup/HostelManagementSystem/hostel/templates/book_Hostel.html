@@ -1,4 +1,5 @@
 {% extends 'user_navbar.html' %}
+{% load static %}
 {% block content %}
 
 <style>
@@ -177,7 +178,9 @@
             <div id="descriptionPanel" class="card description-card">
                 <div class="card-header">Description</div>
                 <div class="card-body">
-                    <div class="description-image mb-3">Study Space Guidelines Image</div>
+                    <div class="mb-3">
+                        <img src="{% static 'images/hostel2.jpg' %}" alt="Study Space Guidelines" class="img-fluid rounded border">
+                    </div>
                     <p class="mb-2">
                         While occupied, study rooms should remain quiet and free of obstructions. Please keep the
                         space clean and return furniture to its original layout after use.
@@ -192,9 +195,11 @@
                 </div>
             </div>
 
-            <div id="resultsPanel" class="{% if show_results %}{% else %}d-none{% endif %}">
+                <div id="resultsPanel" class="{% if show_results %}{% else %}d-none{% endif %}">
                 <div class="results-banner" id="resultsBanner">
-                    {% if rooms %}
+                    {% if no_results_msg %}
+                        {{ no_results_msg }}
+                    {% elif rooms %}
                         Showing {{ rooms|length }} matches
                     {% else %}
                         No spaces match your filters for this time window
@@ -233,6 +238,20 @@
                     </div>
                     {% endfor %}
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Booking success modal -->
+<div class="modal fade" id="bookingSuccessModal" tabindex="-1" role="dialog" aria-labelledby="bookingSuccessLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <img src="{% static 'images/booking_success.png' %}" alt="Booking submitted" class="img-fluid w-100">
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-primary px-4" data-dismiss="modal">OK</button>
             </div>
         </div>
     </div>
@@ -302,5 +321,14 @@
         }
     })();
 </script>
+
+{% if success %}
+<script>
+    (function() {
+        // show celebratory modal after successful booking submission
+        $('#bookingSuccessModal').modal('show');
+    })();
+</script>
+{% endif %}
 
 {% endblock content %}

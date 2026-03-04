@@ -17,7 +17,8 @@
                                 <tr><th>Apply Date</th><td>{{roomdata.userreg.regDate}}</td></tr>
                                 <tr><th>Cabinet No.</th><td>{{roomdata.rooms.room_no}}</td></tr>
                                 <tr><th>Seater</th><td>{{roomdata.rooms.seater}} Seater</td></tr>
-                                <tr><th>Stay From</th><td>{{roomdata.stayfrom}}</td></tr>
+                                <tr><th>Booking Date</th><td>{{roomdata.stayfrom}}</td></tr>
+                                <tr><th>Time Slot</th><td>{% if roomdata.start_time and roomdata.end_time %}{{roomdata.start_time|time:"H:i"}} - {{roomdata.end_time|time:"H:i"}}{% else %}Not specified{% endif %}</td></tr>
 
                                 <tr>
                                    <td colspan="2" style="text-align:center; color:green"><h5>Personal Information</h5></td>
@@ -27,16 +28,16 @@
                                 <tr><th>Email</th><td>{{roomdata.userreg.users.username}}</td></tr>
                                 <tr><th>Contact No</th><td>{{roomdata.userreg.contactNo}}</td></tr>
                                 <tr><th>Gender</th><td>{{roomdata.userreg.gender}}</td></tr>
-                                <tr><th>Course</th><td>{{roomdata.course.course_fn}}</td></tr>
-                                <tr><th>Emergency Contact No.</th><td>{{roomdata.egycontactno}}</td></tr>
-                                <tr><th>Guardian Name</th><td>{{roomdata.guardianName}}</td></tr>
-                                <tr><th>Guardian Contact No.</th><td>{{roomdata.guardianContactno}}</td></tr>
+                                <tr><th>Specialty / Major</th><td>{{roomdata.userreg.faculty|default:"-"}}</td></tr>
 
                                 <tr>
                                    <td colspan="2" style="text-align:center; color:green"><h5>Address</h5></td>
                                 </tr>
-                                <tr><th>Correspondence Address</th><td>{{roomdata.corresAddress}}<br>{{roomdata.corresCIty}} , {{roomdata.corresPincode}}<br>{{roomdata.corresState}}</td></tr>
-                                <tr><th>Permanent Address</th><td>{{roomdata.pmntAddress}}<br>{{roomdata.pmntCity}} , {{roomdata.pmntPincode}}<br>{{roomdata.pmnatetState}}</td></tr>
+                                <tr><th>Permanent Address</th><td>
+                                    {% if roomdata.pmntAddress %}{{ roomdata.pmntAddress }}{% else %}{{ roomdata.userreg.permAddress|default:"-" }}{% endif %}<br>
+                                    {% if roomdata.pmntCity %}{{ roomdata.pmntCity }}{% else %}-{% endif %} , {% if roomdata.pmntPincode %}{{ roomdata.pmntPincode }}{% else %}-{% endif %}<br>
+                                    {% if roomdata.pmnatetState %}{{ roomdata.pmnatetState }}{% else %}-{% endif %}
+                                </td></tr>
                               <tr>
                                 <td colspan="2" align="center"><span style="text-align: center" ><i class="fa fa-print fa-2x" aria-hidden="true" OnClick="CallPrint(this.value)" style="cursor:pointer" title="Print the Report"></i></span></td>
                               </tr>

@@ -39,6 +39,8 @@ class Userregistration(models.Model):
     gender = models.CharField(max_length=50, null=True)
     contactNo = models.CharField(max_length=15, null=True)
     image = models.FileField(max_length=200, null=True)
+    faculty = models.CharField(max_length=100, null=True, blank=True)
+    permAddress = models.CharField(max_length=350, null=True, blank=True)
     regDate = models.DateField(null=True)
     updationDate = models.DateTimeField(auto_now_add=True)
 

@@ -37,7 +37,23 @@ tr:nth-child(even) {
 
 </style>
 <body>
-<img src="{% static 'images/hostel2.jpg' %}"  style="width:100%; height:600px;">
+<div class="position-relative">
+  <img src="{% static 'images/hostel2.jpg' %}"  style="width:100%; height:600px; object-fit: cover;">
+  <div style="position:absolute; inset:0; background:linear-gradient(120deg, rgba(24,78,60,0.55), rgba(170,200,170,0.18));"></div>
+  <div class="container h-100 position-absolute" style="top:0; left:0; right:0;">
+    <div class="row h-100 align-items-center">
+      <div class="col-lg-7 col-md-9 text-white">
+        <div class="card border-0 shadow-lg" style="background: rgba(12,24,52,0.72);">
+          <div class="card-body p-4 p-md-5">
+            <h1 class="display-5 font-weight-bold mb-3">Your Future is Built Here.</h1>
+            <p class="lead mb-4">Endless opportunities to lead, learn and grow set the stage for you to carve your path to success and leave your mark on the world.</p>
+            <a href="{% url 'book_Hostel' %}" class="btn btn-warning btn-lg font-weight-bold px-4">Book a Cabinet</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <hr>
 
 <style>
@@ -71,7 +87,7 @@ tr:nth-child(even) {
         <div class="card-body text-center">
           <h5 class="card-title"><i class="fas fa-table"></i> Studying Area</h5>
         </div>
-        <img src="{% static 'images/bedroom.jpg' %}" class="card-img-bottom img-fluid image1" style="height: 200px; object-fit: cover;">
+        <img src="{% static 'images/Study1.jpg' %}" class="card-img-bottom img-fluid image1" style="height: 200px; object-fit: cover;">
       </div>
     </div>
 
@@ -89,7 +105,7 @@ tr:nth-child(even) {
         <div class="card-body text-center">
           <h5 class="card-title"><i class="fas fa-dumbbell"></i> Gym Area</h5>
         </div>
-        <img src="{% static 'images/bathroom.jpg' %}" class="card-img-bottom img-fluid image3" style="height: 200px; object-fit: cover;">
+        <img src="{% static 'images/Gym1.png' %}" class="card-img-bottom img-fluid image3" style="height: 200px; object-fit: cover;">
       </div>
     </div>
 
@@ -98,7 +114,7 @@ tr:nth-child(even) {
         <div class="card-body text-center">
           <h5 class="card-title"><i class="fas fa-chair"></i> Relaxing Zone</h5>
         </div>
-        <img src="{% static 'images/dining.jpg' %}" class="card-img-bottom img-fluid image4" style="height: 200px; object-fit: cover;">
+        <img src="{% static 'images/Relax2.jpg' %}" class="card-img-bottom img-fluid image4" style="height: 200px; object-fit: cover;">
       </div>
     </div>
 

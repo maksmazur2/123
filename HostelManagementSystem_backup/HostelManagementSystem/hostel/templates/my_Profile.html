@@ -84,6 +84,20 @@
                 </div>
             </div>
 
+            <div class="row profile-section">
+                <div class="col-md-6 profile-label">Specialty / Major</div>
+                <div class="col-md-6 profile-value">
+                    {% if data %}{{ data.faculty|default:"Not set" }}{% else %}Not set{% endif %}
+                </div>
+            </div>
+
+            <div class="row profile-section">
+                <div class="col-md-6 profile-label">Permanent Address</div>
+                <div class="col-md-6 profile-value">
+                    {% if data %}{{ data.permAddress|default:"Not set" }}{% else %}Not set{% endif %}
+                </div>
+            </div>
+
             <!-- Edit Button -->
             <div class="text-center mt-4">
                 <a href="{% url 'edit_profile' %}" class="btn btn-primary px-4 btn-edit-profile">

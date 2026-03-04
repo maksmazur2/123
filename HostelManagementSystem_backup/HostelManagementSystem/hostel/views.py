@@ -1,10 +1,11 @@
 from django.shortcuts import render, redirect
 from .models import *
 from django.contrib.auth import login, logout, authenticate
-from datetime import date
+from datetime import date, datetime
 from django.db.models import Max
 from django.db.models import Q
 from django.views.decorators.csrf import csrf_exempt
+import ast
 
 
 # Create your views here.
@@ -62,18 +63,70 @@ def user_home(request):
 def book_Hostel(request):
     if not request.user.is_authenticated:
         return redirect('user_login')
+
+    def normalize(val, default=""):
+        """Return a clean single value even if query params are nested/list strings."""
+        if val is None or val == "":
+            return default
+        current = val
+        for _ in range(15):  # generous unwrap depth
+            if isinstance(current, list):
+                if not current:
+                    return default
+                current = current[0]
+                continue
+            if isinstance(current, tuple):
+                if not current:
+                    return default
+                current = current[0]
+                continue
+            if isinstance(current, str):
+                s = current.strip()
+                # If string represents list/tuple, try to eval and keep unwrapping
+                if (s.startswith("[") and s.endswith("]")) or (s.startswith("(") and s.endswith(")")):
+                    try:
+                        parsed = ast.literal_eval(s)
+                        current = parsed
+                        continue
+                    except Exception:
+                        pass
+                # strip surrounding quotes
+                if (s.startswith("'") and s.endswith("'")) or (s.startswith('"') and s.endswith('"')):
+                    s = s[1:-1]
+                return s
+            # fallback for any other type
+            return str(current)
+        return default
+
+    def safe_date(val):
+        try:
+            return datetime.strptime(val, "%Y-%m-%d").date()
+        except Exception:
+            return None
+
+    def safe_time(val):
+        try:
+            return datetime.strptime(val, "%H:%M").time()
+        except Exception:
+            return None
+
+    success = normalize(request.GET.get('success')) == '1'  # show modal after redirect
+
     rooms = Rooms.objects.all()
     course = Courses.objects.all()
     user = User.objects.get(id=request.user.id)
     userreg = Userregistration.objects.filter(users=user).first()
     regcount = Registration.objects.filter(userreg=userreg).count() if userreg else 0
 
-    search_date = request.GET.get('stayfrom') or ''
-    search_start = request.GET.get('start_time') or ''
-    search_end = request.GET.get('end_time') or ''
-    search_category = request.GET.get('category') or ''
-    search_capacity = request.GET.get('capacity') or ''
-    search_zone = request.GET.get('zone') or ''
+    search_date = normalize(request.GET.get('stayfrom'))
+    search_start = normalize(request.GET.get('start_time'))
+    search_end = normalize(request.GET.get('end_time'))
+    search_date_obj = safe_date(search_date)
+    search_start_obj = safe_time(search_start)
+    search_end_obj = safe_time(search_end)
+    search_category = normalize(request.GET.get('category'))
+    search_capacity = normalize(request.GET.get('capacity'))
+    search_zone = normalize(request.GET.get('zone'))
     flag_accessible = request.GET.get('accessible') == 'on'
     flag_power = request.GET.get('power') == 'on'
     flag_floor5 = request.GET.get('floor5') == 'on'
@@ -110,24 +163,34 @@ def book_Hostel(request):
     if flag_individual:
         filtered_rooms = filtered_rooms.filter(category__iexact='individual', max_capacity__lte=2)
 
-    if search_date and search_start and search_end and search_start < search_end:
-        show_results = True
-        booked_room_ids = set(
-            Registration.objects.filter(
-                stayfrom=search_date
-            ).filter(
-                Q(start_time__lt=search_end) & Q(end_time__gt=search_start)
-            ).values_list('rooms_id', flat=True)
-        )
-        filtered_rooms = filtered_rooms.exclude(id__in=booked_room_ids)
+    # Block late-night window 19:00-24:00 with custom message
+    no_results_msg = ""
+    if search_start_obj and search_end_obj:
+        if search_start_obj.hour >= 19 or search_end_obj.hour > 19:
+            filtered_rooms = filtered_rooms.none()
+            show_results = True
+            no_results_msg = "We are sorry but there are no results available for the selected date & time. Unavailable for selected time, available at other times."
+        elif search_date_obj and search_start_obj < search_end_obj:
+            show_results = True
+            booked_room_ids = set(
+                Registration.objects.filter(
+                    stayfrom=search_date_obj
+                ).filter(
+                    Q(start_time__lt=search_end_obj) & Q(end_time__gt=search_start_obj)
+                ).values_list('rooms_id', flat=True)
+            )
+            filtered_rooms = filtered_rooms.exclude(id__in=booked_room_ids)
     else:
         filtered_rooms = filtered_rooms.none()
 
     if request.method == "POST":
-        rid = request.POST.get('rooms')
-        stayfrom = request.POST.get('stayfrom')
-        start_time = request.POST.get('start_time')
-        end_time = request.POST.get('end_time')
+        rid = normalize(request.POST.get('rooms'))
+        stayfrom_raw = normalize(request.POST.get('stayfrom'))
+        start_time_raw = normalize(request.POST.get('start_time'))
+        end_time_raw = normalize(request.POST.get('end_time'))
+        stayfrom = safe_date(stayfrom_raw)
+        start_time = safe_time(start_time_raw)
+        end_time = safe_time(end_time_raw)
 
         try:
             if not userreg:
@@ -182,11 +245,22 @@ def book_Hostel(request):
                 updationDate=date.today()
             )
             error = "no"
-            success = "Booking Submitted"
+            # Redirect to styled confirmation page to avoid resubmission
+            return redirect('booking_redirect')
         except:
             error = "yes"
     rooms = filtered_rooms
     return render(request, 'book_Hostel.html', locals())
+
+
+def booking_redirect(request):
+    if not request.user.is_authenticated:
+        return redirect('user_login')
+    latest_booking = None
+    userreg = Userregistration.objects.filter(users=request.user).first()
+    if userreg:
+        latest_booking = Registration.objects.filter(userreg=userreg).order_by('-postingDate', '-id').first()
+    return render(request, 'booking_redirect.html', {"booking": latest_booking})
 
 
 def room_Details(request):
@@ -199,9 +273,11 @@ def room_Details(request):
 
 def delete_RoomDtls(request,pid):
     if not request.user.is_authenticated:
-        return redirect('admin_login')
-    roomdata = Registration.objects.get(id=pid)
-    roomdata.delete()
+        return redirect('user_login')
+    userreg = Userregistration.objects.filter(users=request.user).first()
+    roomdata = Registration.objects.filter(id=pid, userreg=userreg).first()
+    if request.method == "POST" and roomdata:
+        roomdata.delete()
     return redirect('room_Details')
 
 
@@ -240,6 +316,8 @@ def edit_profile(request):
         lname = request.POST['lastName']
         gen = request.POST['gender']
         cno = request.POST['contactNo']
+        faculty = request.POST.get('faculty')
+        perm = request.POST.get('permAddress')
 
 
         userdata.regNo = rno
@@ -247,6 +325,8 @@ def edit_profile(request):
         userdata.users.last_name = lname
         userdata.gender = gen
         userdata.contactNo = cno
+        userdata.faculty = faculty
+        userdata.permAddress = perm
 
         try:
             userdata.save()
@@ -364,7 +444,7 @@ def delete_Course(request, pid):
         return redirect('admin_login')
     course = Courses.objects.get(id=pid)
     course.delete()
-    return redirect('manage_Course')
+    return redirect('admin_home')
 
 
 def add_Room(request):
@@ -507,7 +587,9 @@ def manage_student(request):
     if not request.user.is_authenticated:
         return redirect('admin_login')
     stdata = Registration.objects.all()
-    return render(request, 'manage_student.html', locals())
+    cabinet_list = Registration.objects.values_list('rooms__room_no', flat=True).distinct()
+    hour_list = [f"{h:02d}" for h in range(7, 20)]
+    return render(request, 'manage_student.html', {"stdata": stdata, "cabinet_list": cabinet_list, "hour_list": hour_list})
 
 def view_RegistrationDtls(request,pid):
     if not request.user.is_authenticated:

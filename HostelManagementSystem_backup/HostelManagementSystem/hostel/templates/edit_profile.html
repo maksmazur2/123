@@ -59,8 +59,42 @@
                     </div>
 
                     <div class="form-group col-md-6">
+                        <label class="form-label">Specialty / Major</label>
+                        <select name="faculty" class="form-control">
+                            {% with current=userdata.faculty %}
+                            <option value="">Select Specialty</option>
+                            <option value="Computer Science" {% if current == "Computer Science" %}selected{% endif %}>Computer Science</option>
+                            <option value="Information Technology" {% if current == "Information Technology" %}selected{% endif %}>Information Technology</option>
+                            <option value="Electrical Engineering" {% if current == "Electrical Engineering" %}selected{% endif %}>Electrical Engineering</option>
+                            <option value="Mechanical Engineering" {% if current == "Mechanical Engineering" %}selected{% endif %}>Mechanical Engineering</option>
+                            <option value="Civil Engineering" {% if current == "Civil Engineering" %}selected{% endif %}>Civil Engineering</option>
+                            <option value="Biomedical Engineering" {% if current == "Biomedical Engineering" %}selected{% endif %}>Biomedical Engineering</option>
+                            <option value="Business Administration" {% if current == "Business Administration" %}selected{% endif %}>Business Administration</option>
+                            <option value="Accounting" {% if current == "Accounting" %}selected{% endif %}>Accounting</option>
+                            <option value="Finance" {% if current == "Finance" %}selected{% endif %}>Finance</option>
+                            <option value="Marketing" {% if current == "Marketing" %}selected{% endif %}>Marketing</option>
+                            <option value="Hospitality Management" {% if current == "Hospitality Management" %}selected{% endif %}>Hospitality Management</option>
+                            <option value="Psychology" {% if current == "Psychology" %}selected{% endif %}>Psychology</option>
+                            <option value="Biology" {% if current == "Biology" %}selected{% endif %}>Biology</option>
+                            <option value="Chemistry" {% if current == "Chemistry" %}selected{% endif %}>Chemistry</option>
+                            <option value="Physics" {% if current == "Physics" %}selected{% endif %}>Physics</option>
+                            <option value="Mathematics" {% if current == "Mathematics" %}selected{% endif %}>Mathematics</option>
+                            <option value="Architecture" {% if current == "Architecture" %}selected{% endif %}>Architecture</option>
+                            <option value="Journalism" {% if current == "Journalism" %}selected{% endif %}>Journalism</option>
+                            <option value="Criminal Justice" {% if current == "Criminal Justice" %}selected{% endif %}>Criminal Justice</option>
+                            <option value="Music" {% if current == "Music" %}selected{% endif %}>Music</option>
+                            {% endwith %}
+                        </select>
+                    </div>
+
+                    <div class="form-group col-md-6">
                         <label class="form-label">Email ID</label>
                         <input type="text" name="email" class="form-control" value="{{ userdata.users.username }}" readonly>
+                    </div>
+
+                    <div class="form-group col-md-12">
+                        <label class="form-label">Permanent Address</label>
+                        <textarea name="permAddress" rows="2" class="form-control" placeholder="Enter permanent address">{{ userdata.permAddress }}</textarea>
                     </div>
 
                     <div class="form-group col-md-6">
